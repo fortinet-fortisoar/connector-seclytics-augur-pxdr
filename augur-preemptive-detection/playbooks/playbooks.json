@@ -1,0 +1,2525 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@context": "/api/3/contexts/WorkflowCollection",
+      "@type": "WorkflowCollection",
+      "name": "Sample - Augur Preemptive Detection - 1.2.0",
+      "description": "Sample playbooks for \"Augur Preemptive Detection\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": "/api/3/images/453ce4b5-70de-43b1-a4b7-cc050a0e7284",
+      "uuid": "e3316da9-5ca0-45e3-ba81-7594a1753236",
+      "id": 118,
+      "createDate": 1770732726.801054,
+      "modifyDate": 1773209853.808007,
+      "deletedAt": null,
+      "importedBy": [],
+      "recordTags": [
+        "Augur",
+        "augur-preempive-detection"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get IP Reputation",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "Retrieves threat data from Augur API for the IP that you have submitted to determine if it is suspicious.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770275427,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/61109eee-1697-4ecf-ac87-51f7ed6eb04e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get IP Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "47335693-dac5-46db-9a75-dbb39cf995a9",
+                "params": {
+                  "ip": "8.8.8.8"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_ip",
+                "operationTitle": "Get IP Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "120",
+              "left": "340",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4784763d-4aca-43de-957f-4529ef153e00"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "d122ced0-77bf-4a25-bcd4-b2cba2cc29bf",
+                "title": "Start",
+                "resources": [
+                  "incidents"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "40",
+              "left": "40",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "61109eee-1697-4ecf-ac87-51f7ed6eb04e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get IP Reputation",
+              "targetStep": "/api/3/workflow_steps/4784763d-4aca-43de-957f-4529ef153e00",
+              "sourceStep": "/api/3/workflow_steps/61109eee-1697-4ecf-ac87-51f7ed6eb04e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fd593f96-92fd-4038-9267-e307ea6edb4a"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "23bf4fd3-8297-4509-bae1-f50869dad739",
+          "id": 677,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Augur",
+            "augur-preempive-detection"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get File Reputation",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "Retrieves a report for the file that you have submitted using file hash.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770276114,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/4c19514b-6435-4efb-ba2d-ccfd9f21753c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get File Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "47335693-dac5-46db-9a75-dbb39cf995a9",
+                "params": {
+                  "file_hash": "3CBCFDDEC145E3382D592266BE193E5BE53443138EE6AB6CA09FF20DF609E268"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_file",
+                "operationTitle": "Get File Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "140",
+              "left": "340",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8b559bd7-9b03-4a9c-be18-b05407889dcc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "7cd30497-3bee-4f4f-9c23-d95d54c6dafc",
+                "title": "Augur Premptive Detection: Get File Reputation",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "4c19514b-6435-4efb-ba2d-ccfd9f21753c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get File Reputation",
+              "targetStep": "/api/3/workflow_steps/8b559bd7-9b03-4a9c-be18-b05407889dcc",
+              "sourceStep": "/api/3/workflow_steps/4c19514b-6435-4efb-ba2d-ccfd9f21753c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3c9de201-a4b9-4ccc-85a5-732e7548dfd9"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "79071468-aea8-49d8-b3ad-d2a2eed481d5",
+          "id": 678,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Augur",
+            "augur-premptive-detection"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Domain Reputation",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "Retrieves a report for the domains submitted, to determine if they are suspicious.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770274627,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e63a573f-393d-43ff-9831-1ac317a5c534",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Domain Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Premptive Detection",
+                "config": "12161385-3737-4f74-9137-fc59e2d377dc",
+                "params": {
+                  "domain": "kubeitalia.it"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_domain",
+                "operationTitle": "Get Domain Reputation",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "180",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "fb5befd2-70ef-4ad8-9bf5-d1a0cbe042a9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "43fd6358-a57a-4163-92da-96bbc99fc1fd",
+                "title": "Augur Premptive Detection: Get Domain Reputation",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e63a573f-393d-43ff-9831-1ac317a5c534"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Domain Reputation",
+              "targetStep": "/api/3/workflow_steps/fb5befd2-70ef-4ad8-9bf5-d1a0cbe042a9",
+              "sourceStep": "/api/3/workflow_steps/e63a573f-393d-43ff-9831-1ac317a5c534",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "56619696-cb30-4530-8ea0-80af9ff26f16"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "7ad4251b-4775-4302-a433-2b771064e2e8",
+          "id": 679,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Augur",
+            "augur-premptive-detection"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Augur Security Incident Scan",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "This playbook scans incidents for IOCs (IPs, hosts, and file hashes) and enriches them with threat details in notes.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770733015,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/76de5963-3b40-4370-ace2-2eb6990eca89",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort DestIP Is Private",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>Destination IP is <span style=\"color: rgb(45, 194, 107);\">private</span>.<br>Terminating Destination IP Reputation sequence.</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/b6057717-773e-4cb2-b98b-32828587370d"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "320",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "7403e603-f211-4b3c-97cc-1444c0615c27"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No FileHash",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "700",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "5479a5f9-3ac2-49b0-96ee-9d2b51bec5b3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Host",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "940",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "5690e4b3-5892-422b-a8d1-363ba3beb331"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Or Invalid DestIP",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "320",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "8e50e13e-f886-4a92-a6fc-001fc631b8f0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Or Invalid SrcIP",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "80",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "691a8ffe-c51c-46b0-87ec-9acd8c8921c6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Threat",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "380",
+              "left": "2260",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "6e97debf-16c5-4e6d-bc39-810f581e4f8e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort SrcIP Is Private",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>Source IP is <span style=\"color: rgb(45, 194, 107);\">private</span>.<br>Terminating Source IP Reputation sequence.</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/558cde4d-8215-45a5-a821-4143f2a9f492"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "80",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "a599f3ca-3845-431a-bf98-0aefc03fd9f5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Analyze Threat Details",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p style=\"text-align: left;\">&nbsp;</p>\n<p style=\"text-align: left;\"><span style=\"text-decoration: underline; font-size: 12pt;\"><strong><span style=\"color: rgb(53, 152, 219); text-decoration: underline;\">Augur Security Incident Scan Report<br><br></span></strong></span></p>\n<p>{% if vars.source_ip is not none and vars.source_ip == vars.source_ip | ipv4 and vars.source_ip_res == '' and fsr_steps_result.Identify_SrcIP_Type.data['ip_matched'] == false and vars.source_ip_whitelist != '' %}</p>\n<p style=\"text-align: left;\"><strong><span style=\"font-size: 10pt;\">Source IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span><br></span></strong></p>\n<p style=\"text-align: left;\">------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_whitelist == '' and vars.source_ip_context != '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.source_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_SrcIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_res == '' and vars.source_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip is not none and vars.destination_ip == vars.destination_ip | ipv4 and vars.destination_ip_res == '' and fsr_steps_result.Identify_DestIP_Type.data['ip_matched'] == false and vars.destination_ip_whitelist != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></strong></span></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_whitelist == '' and vars.destination_ip_context != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Destination IP Reputation</span></strong></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.destination_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_DestIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_res == '' and vars.destination_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context != '' and vars.file_hash_context_categories != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Categories</p>\n<p style=\"margin-left: 15px;\">{% if vars.file_hash_context_categories is mapping %} {% for source, cats in vars.file_hash_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.file_hash_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>Actors<br>{{ vars.file_hash_context_actors or \"Not Found\" }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Host Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></span></strong></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% if vars.host_context_categories is mapping %} {% for source, cats in vars.host_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.host_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/cfb6fa30-4eac-489b-95e0-e5c57699945d",
+                    "condition": "{{ vars.source_ip_res != '' or vars.destination_ip_res != '' or vars.file_hash_context_categories != '' }}",
+                    "step_name": "Enrich Incident"
+                  },
+                  {
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/6e97debf-16c5-4e6d-bc39-810f581e4f8e",
+                    "step_name": "Abort No Threat"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "500",
+              "left": "2260",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "fb648e84-4931-44f3-8024-366d1693260d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Augur Security Scan",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p><strong><span style=\"font-size: 12pt; color: rgb(53, 152, 219);\">Initiating Augur Security Scan...</span></strong></p>",
+                  "records": ""
+                },
+                "resource": "incidents",
+                "resources": [
+                  "incidents"
+                ],
+                "__triggerLimit": true,
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": [
+                      "{{vars.input.records[0]}}"
+                    ]
+                  }
+                },
+                "triggerOnSource": true,
+                "fieldbasedtrigger": {
+                  "sort": [],
+                  "limit": 30,
+                  "logic": "AND",
+                  "filters": []
+                },
+                "triggerOnReplicate": false
+              },
+              "status": null,
+              "top": "80",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/9300bf69-5063-486d-b3a6-47eb9da24872",
+              "group": null,
+              "uuid": "76de5963-3b40-4370-ace2-2eb6990eca89"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Enrich Incident",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "severity": "/api/3/picklists/7efa2220-39bb-44e4-961f-ac368776e3b0",
+                  "escalated": "/api/3/picklists/cfd49634-d25a-476f-8485-99585e589a8c"
+                },
+                "operation": "Append",
+                "collection": "{{vars.input.records[0]['@id']}}",
+                "__recommend": [],
+                "collectionType": "/api/3/incidents",
+                "fieldOperation": [],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "500",
+              "left": "2580",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "cfb6fa30-4eac-489b-95e0-e5c57699945d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get DestIP Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "ip": "{{vars.destination_ip}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_ip",
+                "operationTitle": "Get IP Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "440",
+              "left": "1460",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "900997d0-d448-4689-bdf9-a64b45725325"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get File Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "file_hash": "{{vars.file_hash}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_file",
+                "operationTitle": "Get File Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "580",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "989737c7-5bf1-4f6f-9932-c35be1172d03"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Host Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "host": "{{vars.host}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_host",
+                "operationTitle": "Get Host Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "820",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f9773ea4-cfc2-49e9-804f-18654a218fe1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get SrcIP Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "ip": "{{vars.source_ip}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_ip",
+                "operationTitle": "Get IP Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "200",
+              "left": "1460",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8f998233-db0e-4a2b-a14a-a407aaafebf6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Identify DestIP Type",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "cidr": "{{vars.private_cidrs}}",
+                  "ip_address": "{{vars.destination_ip}}"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "ip_cidr_check",
+                "operationTitle": "Utils: Is IP in CIDR",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "440",
+              "left": "820",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "3bbd0954-f58b-415a-b89d-5a0ad3153cda"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Identify SrcIP Type",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "cidr": "{{vars.private_cidrs}}",
+                  "ip_address": "{{vars.source_ip}}"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "ip_cidr_check",
+                "operationTitle": "Utils: Is IP in CIDR",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "200",
+              "left": "820",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "fa61bcc6-4781-4d50-b558-e16e4b7e50da"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Destination IP Public",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/7403e603-f211-4b3c-97cc-1444c0615c27",
+                    "condition": "{{ vars.steps.Identify_DestIP_Type.data['ip_matched'] == true }}",
+                    "step_name": "Abort DestIP Is Private"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/900997d0-d448-4689-bdf9-a64b45725325",
+                    "condition": "{{ vars.steps.Identify_DestIP_Type.data['ip_matched'] == false }}",
+                    "step_name": "Get DestIP Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "440",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "0f789672-b9f8-423b-89e8-136eea930321"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Destination IP Valid",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>{% if vars.destination_ip is not none and vars.destination_ip != vars.destination_ip | ipv4 %}<br>Destination IP is&nbsp;<span style=\"color: rgb(224, 62, 45);\">Invalid</span>.<br>Terminating Destination IP Reputation sequence.<br>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/8e50e13e-f886-4a92-a6fc-001fc631b8f0",
+                    "condition": "{{ vars.destination_ip is none or vars.destination_ip != vars.destination_ip | ipv4 }}",
+                    "step_name": "Abort No Or Invalid DestIP"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/3bbd0954-f58b-415a-b89d-5a0ad3153cda",
+                    "condition": "{{ vars.destination_ip == vars.destination_ip | ipv4 }}",
+                    "step_name": "Identify DestIP Type"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "440",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "b6057717-773e-4cb2-b98b-32828587370d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is FileHash Valid",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/5479a5f9-3ac2-49b0-96ee-9d2b51bec5b3",
+                    "condition": "{{ vars.file_hash is none }}",
+                    "step_name": "Abort No FileHash"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/989737c7-5bf1-4f6f-9932-c35be1172d03",
+                    "condition": "{{ vars.file_hash is not none }}",
+                    "step_name": "Get File Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "580",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "35954bd6-f260-4f63-965a-193b0031b756"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Host Valid",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/5690e4b3-5892-422b-a8d1-363ba3beb331",
+                    "condition": "{{ vars.host is none }}",
+                    "step_name": "Abort No Host"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/f9773ea4-cfc2-49e9-804f-18654a218fe1",
+                    "condition": "{{ vars.host is not none }}",
+                    "step_name": "Get Host Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "820",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "22da152c-ef58-4c5d-b7c1-94145731415b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Source IP Public",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/a599f3ca-3845-431a-bf98-0aefc03fd9f5",
+                    "condition": "{{ vars.steps.Identify_SrcIP_Type.data['ip_matched'] == true }}",
+                    "step_name": "Abort SrcIP Is Private"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/8f998233-db0e-4a2b-a14a-a407aaafebf6",
+                    "condition": "{{ vars.steps.Identify_SrcIP_Type.data['ip_matched'] == false }}",
+                    "step_name": "Get SrcIP Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "200",
+              "left": "1140",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "e449f213-3f34-4dd8-8753-7861cb919b62"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Source IP Valid",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>{% if vars.source_ip is not none and vars.source_ip != vars.source_ip | ipv4 %}<br>Source IP is <span style=\"color: rgb(224, 62, 45);\">Invalid</span>.<br>Terminating Source IP Reputation sequence.<br>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/691a8ffe-c51c-46b0-87ec-9acd8c8921c6",
+                    "condition": "{{ vars.source_ip is none or vars.source_ip != vars.source_ip | ipv4 }}",
+                    "step_name": "Abort No Or Invalid SrcIP"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/fa61bcc6-4781-4d50-b558-e16e4b7e50da",
+                    "condition": "{{ vars.source_ip == vars.source_ip | ipv4 }}",
+                    "step_name": "Identify SrcIP Type"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "200",
+              "left": "520",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "558cde4d-8215-45a5-a821-4143f2a9f492"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set DestIP Response",
+              "description": null,
+              "arguments": {
+                "destination_ip_res": "{{vars.steps.Get_DestIP_Reputation.data.prediction}}",
+                "destination_ip_context": "{{vars.steps.Get_DestIP_Reputation.data.context}}",
+                "destination_ip_whitelist": "{{vars.steps.Get_DestIP_Reputation.data.whitelist}}",
+                "destination_ip_context_categories": "{{vars.steps.Get_DestIP_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "440",
+              "left": "1780",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "10d74975-92b9-490c-acd4-f7671789c2ee"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set File Response",
+              "description": null,
+              "arguments": {
+                "file_hash_context": "{{vars.steps.Get_File_Reputation.data.context}}",
+                "file_hash_context_actors": "{{vars.steps.Get_File_Reputation.data.context.actors}}",
+                "file_hash_context_categories": "{{vars.steps.Get_File_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "580",
+              "left": "1780",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "75c2d4cd-06e0-413f-8f59-808920cefd19"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Host Response",
+              "description": null,
+              "arguments": {
+                "host_res": "{{vars.steps.Get_Host_Reputation.data.prediction}}",
+                "host_context": "{{vars.steps.Get_Host_Reputation.data.context}}",
+                "host_whitelist": "{{vars.steps.Get_Host_Reputation.data.whitelist}}",
+                "host_context_categories": "{{vars.steps.Get_Host_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "820",
+              "left": "1780",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5646c3d8-cbd1-47d5-aa03-5cf258fdedc7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set SrcIP Response",
+              "description": null,
+              "arguments": {
+                "source_ip_res": "{{vars.steps.Get_SrcIP_Reputation.data.prediction}}",
+                "source_ip_context": "{{vars.steps.Get_SrcIP_Reputation.data.context}}",
+                "source_ip_whitelist": "{{vars.steps.Get_SrcIP_Reputation.data.whitelist}}",
+                "source_ip_context_categories": "{{vars.steps.Get_SrcIP_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "200",
+              "left": "1780",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "069a39ae-c6fa-478d-9e34-e5afb49a2a6d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Variables",
+              "description": "This sets the few configuration variables.",
+              "arguments": {
+                "host": "{{vars.input.records[0].senderDomain}}",
+                "file_hash": "{{vars.input.records[0].filehash }}",
+                "source_ip": "{{vars.input.records[0].sourceIP }}",
+                "private_cidrs": "[\"10.0.0.0/8\", \"172.16.0.0/12\", \"192.168.0.0/16\",\"127.0.0.0/8\",\"169.254.0.0/16\",\"100.64.0.0/10\"]",
+                "source_ip_res": "",
+                "destination_ip": "{{vars.input.records[0].destinationIP}}",
+                "destination_ip_res": "",
+                "file_hash_context_categories": ""
+              },
+              "status": null,
+              "top": "500",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "716a1c74-6e23-432f-a474-01cacde1d73f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Automatic Augur CIDR Match -> Set Src Dest Ips",
+              "targetStep": "/api/3/workflow_steps/716a1c74-6e23-432f-a474-01cacde1d73f",
+              "sourceStep": "/api/3/workflow_steps/76de5963-3b40-4370-ace2-2eb6990eca89",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "12d1afeb-dcc0-4f5c-865e-60c58bdee392"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check DestinationIP Is Valid -> No Operation If No DestIP",
+              "targetStep": "/api/3/workflow_steps/8e50e13e-f886-4a92-a6fc-001fc631b8f0",
+              "sourceStep": "/api/3/workflow_steps/b6057717-773e-4cb2-b98b-32828587370d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b71b9bb1-156d-467a-97c7-03fcdeeb6772"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Domain Exist -> Check Domain",
+              "targetStep": "/api/3/workflow_steps/f9773ea4-cfc2-49e9-804f-18654a218fe1",
+              "sourceStep": "/api/3/workflow_steps/22da152c-ef58-4c5d-b7c1-94145731415b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c79c281a-d70d-4193-a347-bb6791bb07bb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Domain Exist -> No Operation If No Domain",
+              "targetStep": "/api/3/workflow_steps/5690e4b3-5892-422b-a8d1-363ba3beb331",
+              "sourceStep": "/api/3/workflow_steps/22da152c-ef58-4c5d-b7c1-94145731415b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fd8aead5-9816-4bc6-b64b-d7eb504bd77c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check FileHash Exist -> Check FileHash",
+              "targetStep": "/api/3/workflow_steps/989737c7-5bf1-4f6f-9932-c35be1172d03",
+              "sourceStep": "/api/3/workflow_steps/35954bd6-f260-4f63-965a-193b0031b756",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "351355fb-7037-48d6-896f-a0af91bc176f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check FileHash Exist -> No Operation If No FileHash",
+              "targetStep": "/api/3/workflow_steps/5479a5f9-3ac2-49b0-96ee-9d2b51bec5b3",
+              "sourceStep": "/api/3/workflow_steps/35954bd6-f260-4f63-965a-193b0031b756",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f5066744-6c0c-4e9b-b72f-5133e3d17a45"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check IP Is Public -> Filter If IP is Private",
+              "targetStep": "/api/3/workflow_steps/e449f213-3f34-4dd8-8753-7861cb919b62",
+              "sourceStep": "/api/3/workflow_steps/fa61bcc6-4781-4d50-b558-e16e4b7e50da",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c1fe5633-4427-4e8c-a758-27fddcd2ddff"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check IPs Exist -> No Operation",
+              "targetStep": "/api/3/workflow_steps/691a8ffe-c51c-46b0-87ec-9acd8c8921c6",
+              "sourceStep": "/api/3/workflow_steps/558cde4d-8215-45a5-a821-4143f2a9f492",
+              "label": "",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8baeabbc-68e0-4088-ba5b-1a8953a0912a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check SourceIP -> Check SourceIP Res",
+              "targetStep": "/api/3/workflow_steps/069a39ae-c6fa-478d-9e34-e5afb49a2a6d",
+              "sourceStep": "/api/3/workflow_steps/8f998233-db0e-4a2b-a14a-a407aaafebf6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6dd270c6-521a-46bd-b779-585b8016e95d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check SourceIP Is Valid -> Check IP Is Public",
+              "targetStep": "/api/3/workflow_steps/fa61bcc6-4781-4d50-b558-e16e4b7e50da",
+              "sourceStep": "/api/3/workflow_steps/558cde4d-8215-45a5-a821-4143f2a9f492",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ffefce02-beee-4744-a295-f5a7416cea82"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Filter If IP is Private -> Check SourceIP",
+              "targetStep": "/api/3/workflow_steps/8f998233-db0e-4a2b-a14a-a407aaafebf6",
+              "sourceStep": "/api/3/workflow_steps/e449f213-3f34-4dd8-8753-7861cb919b62",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5629c141-93e8-4208-9840-a18a70493fda"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Filter If IP is Private -> Terminate If IP Is Private",
+              "targetStep": "/api/3/workflow_steps/a599f3ca-3845-431a-bf98-0aefc03fd9f5",
+              "sourceStep": "/api/3/workflow_steps/e449f213-3f34-4dd8-8753-7861cb919b62",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1e20de5f-f059-478d-8778-8d09e571f570"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get DestIP Reputation -> Set DestIP Response",
+              "targetStep": "/api/3/workflow_steps/10d74975-92b9-490c-acd4-f7671789c2ee",
+              "sourceStep": "/api/3/workflow_steps/900997d0-d448-4689-bdf9-a64b45725325",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3d4e3d46-eb4e-4a4b-b7b3-5fc215145f60"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Domain Reputation -> Set Domain Response",
+              "targetStep": "/api/3/workflow_steps/5646c3d8-cbd1-47d5-aa03-5cf258fdedc7",
+              "sourceStep": "/api/3/workflow_steps/f9773ea4-cfc2-49e9-804f-18654a218fe1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fd7ee01f-b224-4826-aa99-dee49e0599ad"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get File Reputation -> Set File Response",
+              "targetStep": "/api/3/workflow_steps/75c2d4cd-06e0-413f-8f59-808920cefd19",
+              "sourceStep": "/api/3/workflow_steps/989737c7-5bf1-4f6f-9932-c35be1172d03",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "77fc8858-e7df-42e3-8303-23c9ae11bb7c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Identify DestIP Type -> Verify DestIP Type",
+              "targetStep": "/api/3/workflow_steps/0f789672-b9f8-423b-89e8-136eea930321",
+              "sourceStep": "/api/3/workflow_steps/3bbd0954-f58b-415a-b89d-5a0ad3153cda",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f5688e40-0795-4e40-8faa-5bf737d5151b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set DestIP Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "sourceStep": "/api/3/workflow_steps/10d74975-92b9-490c-acd4-f7671789c2ee",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7f173864-fdb0-4ad2-a9b7-5c81736991f9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Domain Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "sourceStep": "/api/3/workflow_steps/5646c3d8-cbd1-47d5-aa03-5cf258fdedc7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "111c0d7f-e27c-4216-84c2-fef77a398224"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set File Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "sourceStep": "/api/3/workflow_steps/75c2d4cd-06e0-413f-8f59-808920cefd19",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1598b419-70a5-4c8d-ace8-37bf89a0b466"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Src Dest Ips -> Check IPs Exist",
+              "targetStep": "/api/3/workflow_steps/558cde4d-8215-45a5-a821-4143f2a9f492",
+              "sourceStep": "/api/3/workflow_steps/716a1c74-6e23-432f-a474-01cacde1d73f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5096cfcf-ff53-4069-8a77-1adf3ce47d17"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set SrcIP Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "sourceStep": "/api/3/workflow_steps/069a39ae-c6fa-478d-9e34-e5afb49a2a6d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cdfc52a1-fa23-4a87-bd7c-a366fff9bdde"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check DestinationIP Is Valid",
+              "targetStep": "/api/3/workflow_steps/b6057717-773e-4cb2-b98b-32828587370d",
+              "sourceStep": "/api/3/workflow_steps/716a1c74-6e23-432f-a474-01cacde1d73f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "af8d2860-9799-4275-a47f-1a075e080462"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check Domain Exist",
+              "targetStep": "/api/3/workflow_steps/22da152c-ef58-4c5d-b7c1-94145731415b",
+              "sourceStep": "/api/3/workflow_steps/716a1c74-6e23-432f-a474-01cacde1d73f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "24548b84-9ac0-49b3-83e6-7fb597b4c4ad"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check FileHash Exist",
+              "targetStep": "/api/3/workflow_steps/35954bd6-f260-4f63-965a-193b0031b756",
+              "sourceStep": "/api/3/workflow_steps/716a1c74-6e23-432f-a474-01cacde1d73f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "918ce6b2-3602-4608-bde8-2c3636193512"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Destination IP -> Identify DestIP Type",
+              "targetStep": "/api/3/workflow_steps/3bbd0954-f58b-415a-b89d-5a0ad3153cda",
+              "sourceStep": "/api/3/workflow_steps/b6057717-773e-4cb2-b98b-32828587370d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "130fc265-c30b-461d-8169-4f378f602d61"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify DestIP Type -> Abort DestIP Is Private",
+              "targetStep": "/api/3/workflow_steps/7403e603-f211-4b3c-97cc-1444c0615c27",
+              "sourceStep": "/api/3/workflow_steps/0f789672-b9f8-423b-89e8-136eea930321",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cb6b2780-2916-4a09-8148-e088fc0626fe"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify DestIP Type -> Get DestIP Reputation",
+              "targetStep": "/api/3/workflow_steps/900997d0-d448-4689-bdf9-a64b45725325",
+              "sourceStep": "/api/3/workflow_steps/0f789672-b9f8-423b-89e8-136eea930321",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ced69a0d-2bde-4fe6-92c0-af32c6334474"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Threat Details -> Abort No Threat",
+              "targetStep": "/api/3/workflow_steps/6e97debf-16c5-4e6d-bc39-810f581e4f8e",
+              "sourceStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4fb3399a-1b99-4398-b74e-abc2b276bbc7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Threat Details -> Update Incident",
+              "targetStep": "/api/3/workflow_steps/cfb6fa30-4eac-489b-95e0-e5c57699945d",
+              "sourceStep": "/api/3/workflow_steps/fb648e84-4931-44f3-8024-366d1693260d",
+              "label": "",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f3e9a00a-f1f6-44c3-b153-42d8aeefed0b"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "b73c504a-58ef-4969-a820-1c7f8070d2d6",
+          "id": 680,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "augur",
+            "domain scan",
+            "filehash scan",
+            "ip scan",
+            "security scan"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Augur Security Alerts Scan",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "This playbook scans Alert for IOCs (IPs, hosts, and file hashes) and enriches them with threat details in notes.",
+          "isActive": false,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773234590,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f06f623b-ccb1-4d3a-9f9c-afaf0f92a66c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort DestIP Is Private",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>Destination IP is <span style=\"color: rgb(45, 194, 107);\">private</span>.<br>Terminating Destination IP Reputation sequence.</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/761ade61-b60d-41c8-85d5-64f2707db952"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "430",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "117e93d6-b267-46b4-bd2e-963e2b6fffee"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No FileHash",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1230",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "f407bdd7-9001-4d31-a3ee-34c7b4577930"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Host",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "910",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "71e811b0-9642-4514-b57a-1bc059afab7e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Or Invalid DestIP",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "350",
+              "left": "1100",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "fa121144-32b2-4c9b-8c40-c25046705250"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Or Invalid SrcIP",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "30",
+              "left": "1100",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "39a1dc04-4065-4954-a42f-725c5aec019e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort No Threat",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "750",
+              "left": "2725",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "a3d8bfab-5b5d-41bb-b6ba-b78abdbb90ae"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Abort SrcIP Is Private",
+              "description": null,
+              "arguments": {
+                "params": [],
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>Source IP is <span style=\"color: rgb(45, 194, 107);\">private</span>.<br>Terminating Source IP Reputation sequence.</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/c82848e5-d2bc-47a3-b83d-3c7b68f7f512"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "270",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "f24d7605-8b1a-429d-bf47-b697f186656f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Analyze Threat Details",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p style=\"text-align: left;\">&nbsp;</p>\n<p style=\"text-align: left;\"><span style=\"text-decoration: underline; font-size: 12pt;\"><strong><span style=\"color: rgb(53, 152, 219); text-decoration: underline;\">Augur Security Alert Scan Report<br><br></span></strong></span></p>\n<p>{% if vars.source_ip is not none and vars.source_ip == vars.source_ip | ipv4 and vars.source_ip_res == '' and fsr_steps_result.Identify_SrcIP_Type.data['ip_matched'] == false and vars.source_ip_whitelist != '' %}</p>\n<p style=\"text-align: left;\"><strong><span style=\"font-size: 10pt;\">Source IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span><br></span></strong></p>\n<p style=\"text-align: left;\">------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_whitelist == '' and vars.source_ip_context != '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.source_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_SrcIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_res == '' and vars.source_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip is not none and vars.destination_ip == vars.destination_ip | ipv4 and vars.destination_ip_res == '' and fsr_steps_result.Identify_DestIP_Type.data['ip_matched'] == false and vars.destination_ip_whitelist != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></strong></span></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_whitelist == '' and vars.destination_ip_context != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Destination IP Reputation</span></strong></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.destination_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_DestIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_res == '' and vars.destination_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context != '' and vars.file_hash_context_categories != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Categories</p>\n<p style=\"margin-left: 15px;\">{% if vars.file_hash_context_categories is mapping %} {% for source, cats in vars.file_hash_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.file_hash_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>Actors<br>{{ vars.file_hash_context_actors or \"Not Found\" }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Host Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></span></strong></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% if vars.host_context_categories is mapping %} {% for source, cats in vars.host_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.host_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/a3d8bfab-5b5d-41bb-b6ba-b78abdbb90ae",
+                    "step_name": "Abort No Threat"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/842d47d9-c6e0-4223-b8ba-c98c1591e4f4",
+                    "condition": "{{ vars.source_ip_res != '' or vars.destination_ip_res != '' or vars.file_hash_context_categories != '' }}",
+                    "step_name": "Send Email To Me"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "670",
+              "left": "2400",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "78592d9c-8d50-43f5-a037-928982a03257"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Augur Security Scan",
+              "description": null,
+              "arguments": {
+                "resource": "alerts",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": [
+                      "{{vars.input.records[0]}}"
+                    ]
+                  }
+                },
+                "triggerOnSource": true,
+                "fieldbasedtrigger": {
+                  "sort": [],
+                  "limit": 30,
+                  "logic": "AND",
+                  "filters": []
+                },
+                "triggerOnReplicate": false
+              },
+              "status": null,
+              "top": "590",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/9300bf69-5063-486d-b3a6-47eb9da24872",
+              "group": null,
+              "uuid": "f06f623b-ccb1-4d3a-9f9c-afaf0f92a66c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Enrich Alert",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "severity": "/api/3/picklists/7efa2220-39bb-44e4-961f-ac368776e3b0"
+                },
+                "operation": "Append",
+                "collection": "{{vars.input.records[0]['@id']}}",
+                "__recommend": [],
+                "collectionType": "/api/3/alerts",
+                "fieldOperation": [],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "590",
+              "left": "3050",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "c6882a20-f666-4138-8946-6753962b176a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get DestIP Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "ip": "{{vars.destination_ip}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_ip",
+                "operationTitle": "Get IP Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "590",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b6c653c8-78ab-42b2-bc09-6368f528f78a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get File Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "file_hash": "{{vars.file_hash}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_file",
+                "operationTitle": "Get File Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1070",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "fb48a29c-66b7-4d5d-9917-d433948d3f8c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Host Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "host": "{{vars.host}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_host",
+                "operationTitle": "Get Host Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "750",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1f4b9de8-9c82-40ef-869e-33ea18e6d0e1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get SrcIP Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "2701e00b-a34f-403d-9837-e49a949a0ded",
+                "params": {
+                  "ip": "{{vars.source_ip}}"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_ip",
+                "operationTitle": "Get IP Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "110",
+              "left": "1750",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5da0d187-71d8-49dd-a0d0-b3a404d7e231"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Identify DestIP Type",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "cidr": "{{vars.private_cidrs}}",
+                  "ip_address": "{{vars.destination_ip}}"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "ip_cidr_check",
+                "operationTitle": "Utils: Is IP in CIDR",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "510",
+              "left": "1100",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "f3191b87-a532-4baf-9cac-04bb813576cc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Identify SrcIP Type",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "cidr": "{{vars.private_cidrs}}",
+                  "ip_address": "{{vars.source_ip}}"
+                },
+                "version": "3.7.0",
+                "connector": "cyops_utilities",
+                "operation": "ip_cidr_check",
+                "operationTitle": "Utils: Is IP in CIDR",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "190",
+              "left": "1100",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "8d0b49da-2e79-41e5-9d85-75bcd7a6cc61"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Destination IP Public",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/117e93d6-b267-46b4-bd2e-963e2b6fffee",
+                    "condition": "{{ vars.steps.Identify_DestIP_Type.data['ip_matched'] == true }}",
+                    "step_name": "Abort DestIP Is Private"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/b6c653c8-78ab-42b2-bc09-6368f528f78a",
+                    "condition": "{{ vars.steps.Identify_DestIP_Type.data['ip_matched'] == false }}",
+                    "step_name": "Get DestIP Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "510",
+              "left": "1425",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "b358117f-aa65-4c46-9d6e-82564186d97c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Destination IP Valid",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>{% if vars.destination_ip is not none and vars.destination_ip != vars.destination_ip | ipv4 %}<br>Destination IP is&nbsp;<span style=\"color: rgb(224, 62, 45);\">Invalid</span>.<br>Terminating Destination IP Reputation sequence.<br>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/fa121144-32b2-4c9b-8c40-c25046705250",
+                    "condition": "{{ vars.destination_ip is none or vars.destination_ip != vars.destination_ip | ipv4 }}",
+                    "step_name": "Abort No Or Invalid DestIP"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/f3191b87-a532-4baf-9cac-04bb813576cc",
+                    "condition": "{{ vars.destination_ip == vars.destination_ip | ipv4 }}",
+                    "step_name": "Identify DestIP Type"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "430",
+              "left": "775",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "761ade61-b60d-41c8-85d5-64f2707db952"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is FileHash Valid",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/f407bdd7-9001-4d31-a3ee-34c7b4577930",
+                    "condition": "{{ vars.file_hash is none }}",
+                    "step_name": "Abort No FileHash"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/fb48a29c-66b7-4d5d-9917-d433948d3f8c",
+                    "condition": "{{ vars.file_hash is not none }}",
+                    "step_name": "Get File Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1150",
+              "left": "1425",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "083b1ee5-8c27-4bd4-b87f-543a3d51acc9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Host Valid",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/71e811b0-9642-4514-b57a-1bc059afab7e",
+                    "condition": "{{ vars.host is none }}",
+                    "step_name": "Abort No Host"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/1f4b9de8-9c82-40ef-869e-33ea18e6d0e1",
+                    "condition": "{{ vars.host is not none }}",
+                    "step_name": "Get Host Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "830",
+              "left": "1425",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "9bf2f961-5e05-45ac-bdd7-5e09ad955794"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Source IP Public",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/f24d7605-8b1a-429d-bf47-b697f186656f",
+                    "condition": "{{ vars.steps.Identify_SrcIP_Type.data['ip_matched'] == true }}",
+                    "step_name": "Abort SrcIP Is Private"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/5da0d187-71d8-49dd-a0d0-b3a404d7e231",
+                    "condition": "{{ vars.steps.Identify_SrcIP_Type.data['ip_matched'] == false }}",
+                    "step_name": "Get SrcIP Reputation"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "190",
+              "left": "1425",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "507b06f8-a9b7-43bd-82e1-20a8fe8fe7e9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Source IP Valid",
+              "description": null,
+              "arguments": {
+                "message": {
+                  "tags": [],
+                  "type": "/api/3/picklists/ff599189-3eeb-4c86-acb0-a7915e85ac3b",
+                  "tenant": "",
+                  "thread": false,
+                  "content": "<p>{% if vars.source_ip is not none and vars.source_ip != vars.source_ip | ipv4 %}<br>Source IP is <span style=\"color: rgb(224, 62, 45);\">Invalid</span>.<br>Terminating Source IP Reputation sequence.<br>{% endif %}</p>",
+                  "records": "",
+                  "parentstepid": "/api/3/workflow_steps/52a51a07-b39f-4b6b-99ff-4fc1bee5d675"
+                },
+                "conditions": [
+                  {
+                    "step_iri": "/api/3/workflow_steps/39a1dc04-4065-4954-a42f-725c5aec019e",
+                    "condition": "{{ vars.source_ip is none or vars.source_ip != vars.source_ip | ipv4 }}",
+                    "step_name": "Abort No Or Invalid SrcIP"
+                  },
+                  {
+                    "step_iri": "/api/3/workflow_steps/8d0b49da-2e79-41e5-9d85-75bcd7a6cc61",
+                    "condition": "{{ vars.source_ip == vars.source_ip | ipv4 }}",
+                    "step_name": "Identify SrcIP Type"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "110",
+              "left": "775",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c82848e5-d2bc-47a3-b83d-3c7b68f7f512"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Send An Email",
+              "description": null,
+              "arguments": {
+                "config": "88c3d39c-2fa9-4731-b00d-29815008f17c",
+                "params": {
+                  "cc": "",
+                  "to": "admin@example.com",
+                  "bcc": "",
+                  "from": "admin@example.com",
+                  "type": "Manual Input",
+                  "content": "<p style=\"text-align: left;\">&nbsp;</p>\n<p style=\"text-align: left;\"><span style=\"text-decoration: underline; font-size: 12pt;\"><strong><span style=\"color: rgb(53, 152, 219); text-decoration: underline;\">Augur Security Alert Scan Report<br></span></strong></span><span style=\"text-decoration: underline; font-size: 12pt;\"><strong><span style=\"color: rgb(53, 152, 219); text-decoration: underline;\"><br><br></span></strong></span></p>\n<p>{% if vars.alert_url is not none -%}<br><strong>Alert ID:</strong> {{vars.input.records[0]['@id'].split(\"/\")[-1]}}</p>\n<p>{%- endif %}<br><br></p>\n<p>{% if vars.source_ip is not none and vars.source_ip == vars.source_ip | ipv4 and vars.source_ip_res == '' and fsr_steps_result.Identify_SrcIP_Type.data['ip_matched'] == false and vars.source_ip_whitelist != '' %}</p>\n<p style=\"text-align: left;\"><strong><span style=\"font-size: 10pt;\">Source IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span><br></span></strong></p>\n<p style=\"text-align: left;\">------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_whitelist == '' and vars.source_ip_context != '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.source_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_SrcIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.source_ip_res == '' and vars.source_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Source IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip is not none and vars.destination_ip == vars.destination_ip | ipv4 and vars.destination_ip_res == '' and fsr_steps_result.Identify_DestIP_Type.data['ip_matched'] == false and vars.destination_ip_whitelist != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></strong></span></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_whitelist == '' and vars.destination_ip_context != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Destination IP Reputation</span></strong></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% for source, cats in vars.destination_ip_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %}</p>\n<p>Prediction Details:<br>{{ fsr_steps_result.Get_DestIP_Reputation.data.get(\"prediction\", {}).get(\"category\", \"Not Found\") }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.destination_ip_res == '' and vars.destination_ip_context == '' %}</p>\n<p style=\"text-align: left;\"><span style=\"font-size: 10pt;\"><strong>Destination IP Reputation</strong></span></p>\n<p>Context Details : Not Found<br>Prediction Details: Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.file_hash is not none and vars.file_hash_context != '' and vars.file_hash_context_categories != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>File Reputation</strong></span></p>\n<p>Context Details:<br>Categories</p>\n<p style=\"margin-left: 15px;\">{% if vars.file_hash_context_categories is mapping %} {% for source, cats in vars.file_hash_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.file_hash_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>Actors<br>{{ vars.file_hash_context_actors or \"Not Found\" }}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist != '' %}</p>\n<p><strong><span style=\"font-size: 10pt;\">Host Reputation : <span style=\"color: rgb(45, 194, 107);\">Whitelisted</span></span></strong></p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context != '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Categories:</p>\n<p style=\"margin-left: 15px;\">{% if vars.host_context_categories is mapping %} {% for source, cats in vars.host_context_categories.items() %} <strong>{{ source }}</strong>: {{ cats | join(', ') }}<br>{% endfor %} {% else %} {{ vars.host_context_categories or \"Not Found\" }} {% endif %}</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %} {% if vars.host is not none and vars.host_whitelist == '' and vars.host_context == '' %}</p>\n<p><span style=\"font-size: 10pt;\"><strong>Host Reputation</strong></span></p>\n<p>Context Details<br>Not Found</p>\n<p>------------------------------------------------------------</p>\n<p>{% endif %}</p>",
+                  "subject": "Augur IOC detected",
+                  "iri_list": "",
+                  "body_type": "Rich Text",
+                  "file_name": "",
+                  "file_path": ""
+                },
+                "version": "2.6.0",
+                "from_str": "admin@example.com",
+                "connector": "smtp",
+                "operation": "send_email_new",
+                "operationTitle": "Send Email (Advanced)",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "590",
+              "left": "2725",
+              "stepType": "/api/3/workflow_step_types/4c0019b2-055c-44d0-968c-678a0c2d762e",
+              "group": null,
+              "uuid": "842d47d9-c6e0-4223-b8ba-c98c1591e4f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set DestIP Response",
+              "description": null,
+              "arguments": {
+                "destination_ip_res": "{{vars.steps.Get_DestIP_Reputation.data.prediction}}",
+                "destination_ip_context": "{{vars.steps.Get_DestIP_Reputation.data.context}}",
+                "destination_ip_whitelist": "{{vars.steps.Get_DestIP_Reputation.data.whitelist}}",
+                "destination_ip_context_categories": "{{vars.steps.Get_DestIP_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "590",
+              "left": "2075",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "a37672f6-bfbe-48a1-bf87-d08b3ea816ca"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set File Response",
+              "description": null,
+              "arguments": {
+                "file_hash_context": "{{vars.steps.Get_File_Reputation.data.context}}",
+                "file_hash_context_actors": "{{vars.steps.Get_File_Reputation.data.context.actors}}",
+                "file_hash_context_categories": "{{vars.steps.Get_File_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "1070",
+              "left": "2075",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ff1d52e0-8ac0-4dda-968a-d0f6b37f9351"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Host Response",
+              "description": null,
+              "arguments": {
+                "host_res": "{{vars.steps.Get_Host_Reputation.data.prediction}}",
+                "host_context": "{{vars.steps.Get_Host_Reputation.data.context}}",
+                "host_whitelist": "{{vars.steps.Get_Host_Reputation.data.whitelist}}",
+                "host_context_categories": "{{vars.steps.Get_Host_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "750",
+              "left": "2075",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "143a1655-67ec-44f6-afd2-21c9b00032ed"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set SrcIP Response",
+              "description": null,
+              "arguments": {
+                "source_ip_res": "{{vars.steps.Get_SrcIP_Reputation.data.prediction}}",
+                "source_ip_context": "{{vars.steps.Get_SrcIP_Reputation.data.context}}",
+                "source_ip_whitelist": "{{vars.steps.Get_SrcIP_Reputation.data.whitelist}}",
+                "source_ip_context_categories": "{{vars.steps.Get_SrcIP_Reputation.data.context.categories}}"
+              },
+              "status": null,
+              "top": "110",
+              "left": "2075",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e35871d8-f386-46c1-be39-f98af25b3dcc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Variables",
+              "description": "This sets the few configuration variables.",
+              "arguments": {
+                "host": "{{vars.input.records[0].senderDomain}}",
+                "alert_url": "{{vars.input.records[0]['@id']}}",
+                "file_hash": "{{vars.input.records[0].fileHash}}",
+                "source_ip": "{{vars.input.records[0].sourceIp}}",
+                "private_cidrs": "[\"10.0.0.0/8\", \"172.16.0.0/12\", \"192.168.0.0/16\",\"127.0.0.0/8\",\"169.254.0.0/16\",\"100.64.0.0/10\"]",
+                "source_ip_res": "",
+                "destination_ip": "{{vars.input.records[0].destinationIp}}",
+                "destination_ip_res": "",
+                "file_hash_context_categories": ""
+              },
+              "status": null,
+              "top": "590",
+              "left": "450",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "2c82d33a-4cfc-4257-87f9-37a85c8fcde3"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Analyze Threat Details -> Send Email To Me",
+              "targetStep": "/api/3/workflow_steps/842d47d9-c6e0-4223-b8ba-c98c1591e4f4",
+              "sourceStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e93e03bf-55e7-44b1-a46c-215d5e60e3f9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Automatic Augur CIDR Match -> Set Src Dest Ips",
+              "targetStep": "/api/3/workflow_steps/2c82d33a-4cfc-4257-87f9-37a85c8fcde3",
+              "sourceStep": "/api/3/workflow_steps/f06f623b-ccb1-4d3a-9f9c-afaf0f92a66c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c6f81242-966d-4a04-8ec3-dffa848c2fc1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check DestinationIP Is Valid -> No Operation If No DestIP",
+              "targetStep": "/api/3/workflow_steps/fa121144-32b2-4c9b-8c40-c25046705250",
+              "sourceStep": "/api/3/workflow_steps/761ade61-b60d-41c8-85d5-64f2707db952",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ce67a15d-939a-4a51-8f1e-43bf82a1f126"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Domain Exist -> Check Domain",
+              "targetStep": "/api/3/workflow_steps/1f4b9de8-9c82-40ef-869e-33ea18e6d0e1",
+              "sourceStep": "/api/3/workflow_steps/9bf2f961-5e05-45ac-bdd7-5e09ad955794",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "42347308-4200-45c2-b95a-7a5f73e825e6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Domain Exist -> No Operation If No Domain",
+              "targetStep": "/api/3/workflow_steps/71e811b0-9642-4514-b57a-1bc059afab7e",
+              "sourceStep": "/api/3/workflow_steps/9bf2f961-5e05-45ac-bdd7-5e09ad955794",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cf57a48e-2b0d-4312-b79d-a17f6e5df0b4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check FileHash Exist -> Check FileHash",
+              "targetStep": "/api/3/workflow_steps/fb48a29c-66b7-4d5d-9917-d433948d3f8c",
+              "sourceStep": "/api/3/workflow_steps/083b1ee5-8c27-4bd4-b87f-543a3d51acc9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6bcc7f8b-4c80-4eaf-9088-7f5c7aae3d66"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check FileHash Exist -> No Operation If No FileHash",
+              "targetStep": "/api/3/workflow_steps/f407bdd7-9001-4d31-a3ee-34c7b4577930",
+              "sourceStep": "/api/3/workflow_steps/083b1ee5-8c27-4bd4-b87f-543a3d51acc9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f5a81a8e-8319-4861-ad2b-9f3ad8f12d05"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check IP Is Public -> Filter If IP is Private",
+              "targetStep": "/api/3/workflow_steps/507b06f8-a9b7-43bd-82e1-20a8fe8fe7e9",
+              "sourceStep": "/api/3/workflow_steps/8d0b49da-2e79-41e5-9d85-75bcd7a6cc61",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4af9622b-abde-40d9-b195-d546e9835788"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check IPs Exist -> No Operation",
+              "targetStep": "/api/3/workflow_steps/39a1dc04-4065-4954-a42f-725c5aec019e",
+              "sourceStep": "/api/3/workflow_steps/c82848e5-d2bc-47a3-b83d-3c7b68f7f512",
+              "label": "",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6e35d999-e6de-457d-8299-374303655746"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check SourceIP -> Check SourceIP Res",
+              "targetStep": "/api/3/workflow_steps/e35871d8-f386-46c1-be39-f98af25b3dcc",
+              "sourceStep": "/api/3/workflow_steps/5da0d187-71d8-49dd-a0d0-b3a404d7e231",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0c887101-3b12-459d-aa7b-05ce88c934ef"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check SourceIP Is Valid -> Check IP Is Public",
+              "targetStep": "/api/3/workflow_steps/8d0b49da-2e79-41e5-9d85-75bcd7a6cc61",
+              "sourceStep": "/api/3/workflow_steps/c82848e5-d2bc-47a3-b83d-3c7b68f7f512",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f86fac85-47ce-497a-89a9-9553b875db1c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Filter If IP is Private -> Check SourceIP",
+              "targetStep": "/api/3/workflow_steps/5da0d187-71d8-49dd-a0d0-b3a404d7e231",
+              "sourceStep": "/api/3/workflow_steps/507b06f8-a9b7-43bd-82e1-20a8fe8fe7e9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "31d03eb2-5bd0-4863-ba57-4dad497f261f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Filter If IP is Private -> Terminate If IP Is Private",
+              "targetStep": "/api/3/workflow_steps/f24d7605-8b1a-429d-bf47-b697f186656f",
+              "sourceStep": "/api/3/workflow_steps/507b06f8-a9b7-43bd-82e1-20a8fe8fe7e9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "49c681e1-c8a4-4d7f-b956-025f32c3d185"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get DestIP Reputation -> Set DestIP Response",
+              "targetStep": "/api/3/workflow_steps/a37672f6-bfbe-48a1-bf87-d08b3ea816ca",
+              "sourceStep": "/api/3/workflow_steps/b6c653c8-78ab-42b2-bc09-6368f528f78a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "048b6a98-d76c-4586-b62f-63f3f1af2566"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Domain Reputation -> Set Domain Response",
+              "targetStep": "/api/3/workflow_steps/143a1655-67ec-44f6-afd2-21c9b00032ed",
+              "sourceStep": "/api/3/workflow_steps/1f4b9de8-9c82-40ef-869e-33ea18e6d0e1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "953e6507-f3e4-4d17-bfd1-580fe141c7e6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get File Reputation -> Set File Response",
+              "targetStep": "/api/3/workflow_steps/ff1d52e0-8ac0-4dda-968a-d0f6b37f9351",
+              "sourceStep": "/api/3/workflow_steps/fb48a29c-66b7-4d5d-9917-d433948d3f8c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "382c94f2-cd1f-4a49-9028-413f0ae8eaef"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Identify DestIP Type -> Verify DestIP Type",
+              "targetStep": "/api/3/workflow_steps/b358117f-aa65-4c46-9d6e-82564186d97c",
+              "sourceStep": "/api/3/workflow_steps/f3191b87-a532-4baf-9cac-04bb813576cc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "de06f25f-b083-4298-83c6-b5387ad37753"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Send Email To Me -> Enrich Alert",
+              "targetStep": "/api/3/workflow_steps/c6882a20-f666-4138-8946-6753962b176a",
+              "sourceStep": "/api/3/workflow_steps/842d47d9-c6e0-4223-b8ba-c98c1591e4f4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8c9752c5-bf62-47d2-bc94-2a32659cbb8c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set DestIP Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "sourceStep": "/api/3/workflow_steps/a37672f6-bfbe-48a1-bf87-d08b3ea816ca",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1f370af1-6518-480f-bfbe-0a80eba881fa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Domain Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "sourceStep": "/api/3/workflow_steps/143a1655-67ec-44f6-afd2-21c9b00032ed",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "67ceba45-ef60-47c3-83aa-e6e3695862db"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set File Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "sourceStep": "/api/3/workflow_steps/ff1d52e0-8ac0-4dda-968a-d0f6b37f9351",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "241eefe0-2658-4af4-9bee-62e527c5db64"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Src Dest Ips -> Check IPs Exist",
+              "targetStep": "/api/3/workflow_steps/c82848e5-d2bc-47a3-b83d-3c7b68f7f512",
+              "sourceStep": "/api/3/workflow_steps/2c82d33a-4cfc-4257-87f9-37a85c8fcde3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0cb6fc84-3d54-40fe-8f42-c41119130e9e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set SrcIP Response -> Verify Threat Details",
+              "targetStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "sourceStep": "/api/3/workflow_steps/e35871d8-f386-46c1-be39-f98af25b3dcc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7448b64d-cfaa-4227-ab52-452440238d9b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check DestinationIP Is Valid",
+              "targetStep": "/api/3/workflow_steps/761ade61-b60d-41c8-85d5-64f2707db952",
+              "sourceStep": "/api/3/workflow_steps/2c82d33a-4cfc-4257-87f9-37a85c8fcde3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0a46c46a-feca-444a-a149-618eb8b305a8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check Domain Exist",
+              "targetStep": "/api/3/workflow_steps/9bf2f961-5e05-45ac-bdd7-5e09ad955794",
+              "sourceStep": "/api/3/workflow_steps/2c82d33a-4cfc-4257-87f9-37a85c8fcde3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a4a840c8-6de0-4c79-b200-4e6b47257c96"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Variables -> Check FileHash Exist",
+              "targetStep": "/api/3/workflow_steps/083b1ee5-8c27-4bd4-b87f-543a3d51acc9",
+              "sourceStep": "/api/3/workflow_steps/2c82d33a-4cfc-4257-87f9-37a85c8fcde3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a3a250bd-483d-4010-b6a0-9ed67fe14186"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Destination IP -> Identify DestIP Type",
+              "targetStep": "/api/3/workflow_steps/f3191b87-a532-4baf-9cac-04bb813576cc",
+              "sourceStep": "/api/3/workflow_steps/761ade61-b60d-41c8-85d5-64f2707db952",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d17a3154-e54d-46c0-88bc-53683b5d1409"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify DestIP Type -> Abort DestIP Is Private",
+              "targetStep": "/api/3/workflow_steps/117e93d6-b267-46b4-bd2e-963e2b6fffee",
+              "sourceStep": "/api/3/workflow_steps/b358117f-aa65-4c46-9d6e-82564186d97c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a620dcfc-1290-45dc-b61e-9a5e798a2b3f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify DestIP Type -> Get DestIP Reputation",
+              "targetStep": "/api/3/workflow_steps/b6c653c8-78ab-42b2-bc09-6368f528f78a",
+              "sourceStep": "/api/3/workflow_steps/b358117f-aa65-4c46-9d6e-82564186d97c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4c881384-5c2f-486f-bb08-d7ce3990cf6a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Threat Details -> Abort No Threat",
+              "targetStep": "/api/3/workflow_steps/a3d8bfab-5b5d-41bb-b6ba-b78abdbb90ae",
+              "sourceStep": "/api/3/workflow_steps/78592d9c-8d50-43f5-a037-928982a03257",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "44c310fd-3b18-4972-b242-cf3f55314428"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "b8716690-70e7-40e1-a976-7f03b07babf8",
+          "id": 698,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "augur",
+            "domain scan",
+            "filehash scan",
+            "ip scan",
+            "security scan"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Host Reputation",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "Retrieves a report for the host submitted, to determine if they are suspicious.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770274322,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/627c911e-6f5a-4453-8734-a51763f47e54",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Host Reputation",
+              "description": null,
+              "arguments": {
+                "name": "Augur Preemptive Detection",
+                "config": "47335693-dac5-46db-9a75-dbb39cf995a9",
+                "params": {
+                  "host": "www.kubeitalia.it"
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "query_host",
+                "operationTitle": "Get Host Reputation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "140",
+              "left": "320",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "13995bd3-faee-487a-a547-487b2bc36c94"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "4258ca5f-e68c-47aa-96b1-25b6b01318af",
+                "title": "Augur Premptive Detection: Get Host Reputation",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "627c911e-6f5a-4453-8734-a51763f47e54"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Host Reputation",
+              "targetStep": "/api/3/workflow_steps/13995bd3-faee-487a-a547-487b2bc36c94",
+              "sourceStep": "/api/3/workflow_steps/627c911e-6f5a-4453-8734-a51763f47e54",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "42bbed2b-2c3c-4faf-8caf-1c853e373747"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "d11b0b2c-4dee-4104-8c05-f62ee39811c2",
+          "id": 681,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Augur",
+            "augur-premptive-detection"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Download Predictions",
+          "aliasName": null,
+          "tag": "#Augur Premptive Detection",
+          "description": "Download Augur Predicted threat intel data.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1770274603,
+          "collection": "/api/3/workflow_collections/e3316da9-5ca0-45e3-ba81-7594a1753236",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6429f759-6709-4734-af56-be7c3fc3834f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Download Predictions",
+              "description": null,
+              "arguments": {
+                "name": "Augur Premptive Detection",
+                "config": "''",
+                "params": {
+                  "file_name": ""
+                },
+                "version": "1.2.0",
+                "connector": "augur-preemptive-detection",
+                "operation": "download_predictions",
+                "operationTitle": "Download Predictions",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "180",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4cfbb5ef-7c7b-4d19-8dfe-0c9bf2d1b5a7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "3fd6371c-6430-4b15-ba64-e6bf344ca334",
+                "title": "Augur Premptive Detection: Download Predictions",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6429f759-6709-4734-af56-be7c3fc3834f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Download Predictions",
+              "targetStep": "/api/3/workflow_steps/4cfbb5ef-7c7b-4d19-8dfe-0c9bf2d1b5a7",
+              "sourceStep": "/api/3/workflow_steps/6429f759-6709-4734-af56-be7c3fc3834f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "45af1153-e7f2-49c0-8a77-9faae759cd1b"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "d755f86e-5b72-4919-9e30-ce10390c21a1",
+          "id": 682,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Augur",
+            "augur-premptive-detection"
+          ]
+        }
+      ]
+    }
+  ],
+  "exported_tags": [
+    "Augur",
+    "augur-preempive-detection",
+    "augur-premptive-detection",
+    "augur",
+    "domain scan",
+    "filehash scan",
+    "ip scan",
+    "security scan"
+  ]
+}
